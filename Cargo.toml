@@ -1,0 +1,23 @@
+[package]
+name = "safe-ledger"
+version = "0.1.0"
+edition = "2021"
+description = "A minimal, security-first token ledger in Rust. Built to study the vulnerability classes that matter in Solana auditing: arithmetic overflow/underflow, missing authorization, and unchecked inputs."
+license = "MIT"
+
+[[bin]]
+name = "safe-ledger"
+path = "src/main.rs"
+
+[lib]
+name = "safe_ledger"
+path = "src/lib.rs"
+
+[dependencies]
+
+# Rust only traps integer overflow in debug builds by default; release builds
+# silently wrap. A wrapped balance is exactly the kind of bug auditors hunt for,
+# so we keep the checks on everywhere and ALSO guard every operation with
+# explicit `checked_*` arithmetic in the code itself.
+[profile.release]
+overflow-checks = true
